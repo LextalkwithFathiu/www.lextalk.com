@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lextalk — Weekly Legal Docket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171F;
+    --navy:#1B2A4A;
+    --parchment:#F7F3EC;
+    --parchment-dim:#EFE9DC;
+    --brass:#B08D57;
+    --burgundy:#6E2C3A;
+    --line: rgba(20,23,31,0.14);
+    --max: 1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+
+  /* ---------- Masthead ---------- */
+  .masthead-bar{
+    background:var(--navy);
+    color:var(--parchment);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    padding:8px 0;
+  }
+  .masthead-bar .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; opacity:.85;}
+
+  header.masthead{
+    border-bottom:3px solid var(--ink);
+    background:var(--parchment);
+    padding:36px 0 18px;
+  }
+  header.masthead .wrap{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-optical-sizing:auto;
+    font-size:clamp(40px, 7vw, 68px);
+    letter-spacing:-0.01em;
+    margin:0;
+    line-height:.92;
+  }
+  .brand .tagline{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--burgundy);
+    margin-top:8px;
+  }
+  nav.primary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:.03em;
+  }
+  nav.primary ul{list-style:none; display:flex; gap:22px; margin:0; padding:0; flex-wrap:wrap;}
+  nav.primary a{text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .15s ease;}
+  nav.primary a:hover{border-color:var(--brass);}
+
+  /* ---------- Hero / Editor's note ---------- */
+  .hero{
+    padding:56px 0 48px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--brass); display:inline-block;}
+  .hero h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 42px);
+    line-height:1.12;
+    margin:0 0 18px;
+  }
+  .hero p{font-size:17px; color:#3a3f4c; max-width:56ch;}
+  .hero-side{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    background:var(--navy);
+    color:var(--parchment);
+    padding:22px 22px 24px;
+    border-radius:2px;
+  }
+  .hero-side .k{color:var(--brass); display:block; margin-bottom:2px;}
+  .hero-side .row{margin-bottom:14px;}
+  .hero-side .row:last-child{margin-bottom:0;}
+
+  /* ---------- Docket (signature element) ---------- */
+  .docket-section{padding:56px 0;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+    margin-bottom:6px;
+  }
+  .section-head h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0;
+  }
+  .section-head .count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--burgundy);
+    letter-spacing:.05em;
+  }
+  .docket{border-top:1px solid var(--line);}
+  .docket-entry{
+    display:grid;
+    grid-template-columns: 130px 1fr auto;
+    gap:22px;
+    align-items:start;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:inherit;
+  }
+  .docket-entry .num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--burgundy);
+    padding-top:4px;
+  }
+  .docket-entry .num .filed{display:block; color:#8a8478; margin-top:4px; font-size:11px;}
+  .docket-entry .body h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:20px;
+    margin:0 0 8px;
+    line-height:1.25;
+  }
+  .docket-entry .body p{margin:0; color:#4a4f5b; font-size:15px; max-width:60ch;}
+  .tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    border:1px solid var(--navy);
+    padding:3px 8px;
+    border-radius:2px;
+    margin-bottom:10px;
+  }
+  .docket-entry .status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    text-align:right;
+    color:var(--brass);
+    letter-spacing:.04em;
+    padding-top:4px;
+    white-space:nowrap;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-weight:500;
+  }
+  .docket-entry .status:hover{color:var(--burgundy);}
+
+  .article-panel{
+    display:none;
+    padding:0 0 32px;
+    border-bottom:1px solid var(--line);
+  }
+  .article-panel.open{display:block;}
+  .article-panel .full-text{
+    font-size:16px;
+    color:#2a2e38;
+    max-width:66ch;
+    margin:0 0 28px;
+  }
+  .article-panel .full-text p{margin:0 0 16px;}
+  .comments-block{
+    border-top:1px dashed var(--line);
+    padding-top:22px;
+  }
+  .comments-block h5{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 14px;
+  }
+  .comments-placeholder{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:#8a8478;
+    border:1px dashed var(--line);
+    padding:16px;
+  }
+
+  /* ---------- About / Founder ---------- */
+  .about{
+    background:var(--parchment-dim);
+    padding:56px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .about-grid{display:grid; grid-template-columns: 1fr 1fr; gap:48px;}
+  .about h3{font-family:'Fraunces', serif; font-size:26px; margin:0 0 14px; font-weight:600;}
+  .about p{color:#3a3f4c; font-size:15.5px;}
+  .credentials{list-style:none; margin:18px 0 0; padding:0; font-family:'JetBrains Mono', monospace; font-size:12.5px;}
+  .credentials li{padding:8px 0; border-top:1px solid var(--line); display:flex; gap:10px;}
+  .credentials li::before{content:"—"; color:var(--brass);}
+
+  /* ---------- Subscribe ---------- */
+  .subscribe{padding:56px 0; text-align:center;}
+  .subscribe h3{font-family:'Fraunces', serif; font-size:30px; margin:0 0 10px;}
+  .subscribe p{color:#4a4f5b; max-width:52ch; margin:0 auto 26px;}
+  .sub-form{display:flex; justify-content:center; gap:0; max-width:440px; margin:0 auto; border:1.5px solid var(--ink);}
+  .sub-form input{
+    flex:1; border:none; background:transparent; padding:14px 16px;
+    font-family:'Source Serif 4', serif; font-size:15px; color:var(--ink);
+  }
+  .sub-form input:focus{outline:2px solid var(--brass); outline-offset:-2px;}
+  .sub-form button{
+    border:none; background:var(--navy); color:var(--parchment);
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.05em;
+    text-transform:uppercase; padding:0 22px; cursor:pointer;
+  }
+  .sub-form button:hover{background:var(--burgundy);}
+  .sub-note{font-family:'JetBrains Mono', monospace; font-size:11px; color:#8a8478; margin-top:12px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--parchment);
+    padding:36px 0;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; opacity:.85;}
+
+  @media (max-width: 760px){
+    .hero-grid, .about-grid{grid-template-columns:1fr;}
+    .docket-entry{grid-template-columns:1fr; gap:8px;}
+    .docket-entry .status{text-align:left;}
+    nav.primary ul{gap:14px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead-bar">
+  <div class="wrap">
+    <span>ILORIN, KWARA STATE, NIGERIA</span>
+    <span>ISSUE No. 014 · VOL. II</span>
+    <span id="live-date">MONDAY, 20 JULY 2026</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <h1>LEXTALK</h1>
+      <div class="tagline">A weekly docket of Nigerian law, decoded</div>
+    </div>
+    <nav class="primary">
+      <ul>
+        <li><a href="#docket">The Docket</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Editor's Note</div>
+      <h2>Law, read the way it's actually practiced — not just examined.</h2>
+      <p>Lextalk is a weekly publication breaking down Nigerian law for students and young lawyers who want more than case names and section numbers. Every issue opens a new docket: real judgments, live constitutional questions, and the data-privacy and IP debates shaping practice today.</p>
+    </div>
+    <div class="hero-side">
+      <div class="row"><span class="k">Founded by</span>Fathiu · Director of Litigation, Equity Chambers</div>
+      <div class="row"><span class="k">Frequency</span>Weekly, every Monday</div>
+      <div class="row"><span class="k">Focus areas</span>Constitutional Law · Criminal Law · Data Privacy · IP</div>
+      <div class="row"><span class="k">Status</span>Docket reopened after examination recess</div>
+    </div>
+  </div>
+</section>
+
+<section class="docket-section" id="docket">
+  <div class="wrap">
+    <div class="section-head">
+      <h3>This Week's Docket</h3>
+      <span class="count">6 entries filed</span>
+    </div>
+    <div class="docket">
+
+      <div class="docket-entry" data-id="LT-2026-015">
+        <div class="num">LT/2026/015<span class="filed">filed 27 Jul</span></div>
+        <div class="body">
+          <span class="tag">Business &amp; Corporate Law</span>
+          <h4>[Article title here]</h4>
+          <p>[Short summary here — send me the piece and I'll drop it in.]</p>
+        </div>
+        <button class="status" onclick="toggleArticle('LT-2026-015')">Read →</button>
+      </div>
+      <div class="article-panel" id="panel-LT-2026-015">
+        <div class="full-text"><p>[Full article text goes here — send me the piece and I'll drop it in.]</p></div>
+        <div class="comments-block">
+          <h5>Comments</h5>
+          <div id="giscus-LT-2026-015" class="giscus-container">
+            <div class="comments-placeholder">Comments will appear here once Giscus is connected.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="docket-entry" data-id="LT-2026-014">
+        <div class="num">LT/2026/014<span class="filed">filed 20 Jul</span></div>
+        <div class="body">
+          <span class="tag">Legal Articles</span>
+          <h4>Reading Section 36 of the 1999 Constitution beyond fair hearing 101</h4>
+          <p>What "fair hearing" actually requires in practice — and where Nigerian courts have drawn the line on procedural versus substantive breaches.</p>
+        </div>
+        <button class="status" onclick="toggleArticle('LT-2026-014')">Read →</button>
+      </div>
+      <div class="article-panel" id="panel-LT-2026-014">
+        <div class="full-text"><p>[Full article text goes here — send me the piece and I'll drop it in.]</p></div>
+        <div class="comments-block">
+          <h5>Comments</h5>
+          <div id="giscus-LT-2026-014" class="giscus-container">
+            <div class="comments-placeholder">Comments will appear here once Giscus is connected.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="docket-entry" data-id="LT-2026-013">
+        <div class="num">LT/2026/013<span class="filed">filed 13 Jul</span></div>
+        <div class="body">
+          <span class="tag">Legal Articles</span>
+          <h4>The NDPA in practice: what "lawful basis" means for a Nigerian startup</h4>
+          <p>A field guide to the Nigeria Data Protection Act's lawful-processing grounds, written for founders who aren't lawyers.</p>
+        </div>
+        <button class="status" onclick="toggleArticle('LT-2026-013')">Read →</button>
+      </div>
+      <div class="article-panel" id="panel-LT-2026-013">
+        <div class="full-text"><p>[Full article text goes here — send me the piece and I'll drop it in.]</p></div>
+        <div class="comments-block">
+          <h5>Comments</h5>
+          <div id="giscus-LT-2026-013" class="giscus-container">
+            <div class="comments-placeholder">Comments will appear here once Giscus is connected.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="docket-entry" data-id="LT-2026-012">
+        <div class="num">LT/2026/012<span class="filed">filed 06 Jul</span></div>
+        <div class="body">
+          <span class="tag">Case Watch</span>
+          <h4>[Recent judgment name] — what the court actually decided</h4>
+          <p>A short breakdown of a notable recent Nigerian court ruling — what was argued, what the court held, and why it matters.</p>
+        </div>
+        <button class="status" onclick="toggleArticle('LT-2026-012')">Read →</button>
+      </div>
+      <div class="article-panel" id="panel-LT-2026-012">
+        <div class="full-text"><p>[Full article text goes here — send me the piece and I'll drop it in.]</p></div>
+        <div class="comments-block">
+          <h5>Comments</h5>
+          <div id="giscus-LT-2026-012" class="giscus-container">
+            <div class="comments-placeholder">Comments will appear here once Giscus is connected.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="docket-entry" data-id="LT-2026-011">
+        <div class="num">LT/2026/011<span class="filed">filed 29 Jun</span></div>
+        <div class="body">
+          <span class="tag">Legal Articles</span>
+          <h4>Trademark or trade dress? The line Nigerian brands keep missing</h4>
+          <p>Why registering a name isn't enough to protect a look, and what the Trademarks Act actually covers.</p>
+        </div>
+        <button class="status" onclick="toggleArticle('LT-2026-011')">Read →</button>
+      </div>
+      <div class="article-panel" id="panel-LT-2026-011">
+        <div class="full-text"><p>[Full article text goes here — send me the piece and I'll drop it in.]</p></div>
+        <div class="comments-block">
+          <h5>Comments</h5>
+          <div id="giscus-LT-2026-011" class="giscus-container">
+            <div class="comments-placeholder">Comments will appear here once Giscus is connected.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="docket-entry" data-id="LT-2026-010">
+        <div class="num">LT/2026/010<span class="filed">filed 22 Jun</span></div>
+        <div class="body">
+          <span class="tag">Lextalk Weekly Tidbit</span>
+          <h4>Did you know? "Beyond reasonable doubt" doesn't mean beyond all doubt</h4>
+          <p>A quick fact for the week: what the standard actually requires in Nigerian criminal law, in under a minute.</p>
+        </div>
+        <button class="status" onclick="toggleArticle('LT-2026-010')">Read →</button>
+      </div>
+      <div class="article-panel" id="panel-LT-2026-010">
+        <div class="full-text"><p>[Full article text goes here — send me the piece and I'll drop it in.]</p></div>
+        <div class="comments-block">
+          <h5>Comments</h5>
+          <div id="giscus-LT-2026-010" class="giscus-container">
+            <div class="comments-placeholder">Comments will appear here once Giscus is connected.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h3>About Lextalk</h3>
+      <p>Lextalk started as a way to make Nigerian law legible outside the lecture hall — for students preparing for exams, and for anyone trying to understand how the law actually moves through courts, contracts, and policy. Each issue is researched and written independently, then opened up for readers to question and push back on.</p>
+    </div>
+    <div>
+      <h3>The Editor</h3>
+      <p>Fathiu is a second-year law student at the University of Ilorin, elected Director of Litigation at Equity Chambers, and a Data Privacy Ambassador under the NDPC.</p>
+      <ul class="credentials">
+        <li>Director of Litigation, Equity Chambers</li>
+        <li>Data Privacy Ambassador, NDPC</li>
+        <li>Runs community sensitisation programmes on data privacy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe" id="subscribe">
+  <div class="wrap">
+    <h3>Get next Monday's docket</h3>
+    <p>One issue a week. No noise — just the case, the statute, or the debate worth understanding.</p>
+    <form class="sub-form" onsubmit="return handleSubscribe(event)">
+      <input type="email" placeholder="you@example.com" required aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="sub-note" id="sub-note">Free. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lextalk — University of Ilorin</span>
+    <span>Founded and edited by Fathiu</span>
+  </div>
+</footer>
+
+<script>
+  function handleSubscribe(e){
+    e.preventDefault();
+    const note = document.getElementById('sub-note');
+    note.textContent = "Filed — you're on the docket list.";
+    e.target.reset();
+    return false;
+  }
+
+  /* ============================================================
+     GISCUS CONFIG — fill these in after setting up giscus.app
+     Instructions: create a public GitHub repo, enable Discussions,
+     then go to giscus.app and copy these 4 values from the config
+     it generates for you.
+     ============================================================ */
+  const GISCUS_REPO        = "your-username/lextalk-comments"; // e.g. "fathiu/lextalk-comments"
+  const GISCUS_REPO_ID     = "PASTE_REPO_ID_HERE";
+  const GISCUS_CATEGORY    = "General";
+  const GISCUS_CATEGORY_ID = "PASTE_CATEGORY_ID_HERE";
+  const GISCUS_CONFIGURED  = false; // flip to true once the 4 values above are filled in
+
+  const loadedThreads = {};
+
+  function toggleArticle(id){
+    const panel = document.getElementById('panel-' + id);
+    const btn = document.querySelector('[data-id="' + id + '"] .status');
+    const isOpen = panel.classList.contains('open');
+
+    if(isOpen){
+      panel.classList.remove('open');
+      btn.textContent = 'Read →';
+    } else {
+      panel.classList.add('open');
+      btn.textContent = 'Close ↑';
+      if(GISCUS_CONFIGURED && !loadedThreads[id]){
+        loadGiscus(id);
+        loadedThreads[id] = true;
+      }
+    }
+  }
+
+  function loadGiscus(id){
+    const container = document.getElementById('giscus-' + id);
+    container.innerHTML = '';
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', GISCUS_REPO);
+    script.setAttribute('data-repo-id', GISCUS_REPO_ID);
+    script.setAttribute('data-category', GISCUS_CATEGORY);
+    script.setAttribute('data-category-id', GISCUS_CATEGORY_ID);
+    script.setAttribute('data-mapping', 'specific');
+    script.setAttribute('data-term', id);
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', 'light');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    container.appendChild(script);
+  }
+</script>
+
+</body>
+</html>
